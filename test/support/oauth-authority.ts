@@ -198,13 +198,13 @@ export async function createOAuthAuthority() {
         .every((scope) => grant.scopes.includes(scope))
     )
       return new Response(null, { status: 401 });
-    const result = await rpc.handle(request, { prefix: '/rpc/v2/business', context: { claims } });
+    const result = await rpc.handle(request, { prefix: '/rpc/business', context: { claims } });
     return result.response ?? new Response(null, { status: 404 });
   }
 
   handle = async (request) => {
     const path = new URL(request.url).pathname;
-    if (path.startsWith('/rpc/v2/business/')) return protectedHandler(request);
+    if (path.startsWith('/rpc/business/')) return protectedHandler(request);
     if (path === '/mcp') throw new Error('The CLI must not contact MCP.');
     if (path === '/.well-known/oauth-protected-resource/v1')
       return Response.json({ resource, authorization_servers: [issuer] });

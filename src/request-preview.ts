@@ -53,11 +53,11 @@ export async function previewRequest(
 ): Promise<RequestPreview> {
   validatePath(path);
   const normalized = normalizeServer(server);
-  const rpcUrl = new URL('/rpc/v2/business', normalized);
+  const rpcUrl = new URL('/rpc/business', normalized);
   let captured: Request | undefined;
   const link = new RPCLink({
     origin: rpcUrl.origin,
-    url: '/rpc/v2/business',
+    url: '/rpc/business',
     headers: { Authorization: 'Bearer [redacted]' },
     fetch: async (request: string | URL | Request, init?: RequestInit) => {
       const candidate = new Request(request, init);

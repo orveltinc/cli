@@ -197,11 +197,11 @@ async function connected<T>(
     (expiresAt === undefined || expiresAt <= Date.now() || expiresAt <= Date.now() + 30_000)
   )
     await provider.refresh();
-  const rpcUrl = new URL('/rpc/v2/business', server);
+  const rpcUrl = new URL('/rpc/business', server);
   const fetchApi = safeFetch(server, signal, 'api');
   const link = new RPCLink({
     origin: rpcUrl.origin,
-    url: '/rpc/v2/business',
+    url: '/rpc/business',
     headers: () => {
       const token = provider.tokens()?.access_token;
       if (!token) throw loginRequired();
