@@ -112,7 +112,7 @@ describe('executable process boundary', () => {
       validation: 'catalog_schema',
       request: {
         method: 'POST',
-        url: 'http://127.0.0.1:1/rpc/v2/business/projects/create',
+        url: 'http://127.0.0.1:1/rpc/business/projects/create',
         body: { json: { slug: 'demo' } },
       },
     });

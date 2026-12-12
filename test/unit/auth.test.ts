@@ -167,7 +167,7 @@ function protocolServer() {
           status: state.revokeStatus,
         });
       }
-      if (url.pathname.startsWith('/rpc/v2/business/')) {
+      if (url.pathname.startsWith('/rpc/business/')) {
         state.api.push({
           method: request.method,
           rpc: url.pathname,
@@ -284,7 +284,7 @@ describe('OAuth and direct Business API', () => {
     expect(fake.logs.join('\n')).not.toContain('SECRET');
     expect(
       fake.state.requests
-        .filter((request) => !request.path.startsWith('/rpc/v2/business/'))
+        .filter((request) => !request.path.startsWith('/rpc/business/'))
         .every((request) => request.authorization === null),
     ).toBe(true);
   });
@@ -333,7 +333,7 @@ describe('OAuth and direct Business API', () => {
     expect(fake.state.api).toHaveLength(1);
     expect(fake.state.api[0]).toMatchObject({
       method: 'POST',
-      rpc: '/rpc/v2/business/oauthConnections/operations',
+      rpc: '/rpc/business/oauthConnections/operations',
       authorization: 'Bearer ACCESS_SECRET_0',
     });
     expect(fake.state.requests.some((request) => request.path === '/mcp')).toBe(false);

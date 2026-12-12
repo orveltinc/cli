@@ -19,7 +19,7 @@ describe('previewRequest', () => {
       previewRequest(['projects', 'create'], { name: 'Demo' }, 'http://127.0.0.1:8787/v1'),
     ).resolves.toEqual({
       method: 'POST',
-      url: 'http://127.0.0.1:8787/rpc/v2/business/projects/create',
+      url: 'http://127.0.0.1:8787/rpc/business/projects/create',
       headers: {
         authorization: 'Bearer [redacted]',
         'content-type': 'application/json',
@@ -38,7 +38,7 @@ describe('previewRequest', () => {
     );
 
     expect(result.method).toBe('POST');
-    expect(result.url).toBe('https://api.example.test/rpc/v2/business/project/upload');
+    expect(result.url).toBe('https://api.example.test/rpc/business/project/upload');
     expect(result.body).toMatchObject({
       data: { json: { projectId: 'project-id', file: {} }, maps: [['file']] },
       files: [{ field: '0', name: 'demo.txt', mimeType: 'text/plain;charset=utf-8', size: 5 }],

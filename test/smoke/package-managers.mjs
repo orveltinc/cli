@@ -328,7 +328,7 @@ try {
       assert.equal(preview.authorization, 'not_checked');
       assert.deepEqual(preview.input, { slug: 'installed-consumer', count: 7 });
       assert.equal(preview.request.method, 'POST');
-      assert.equal(preview.request.url, `${origin}/rpc/v2/business/projects/create`);
+      assert.equal(preview.request.url, `${origin}/rpc/business/projects/create`);
       assert.deepEqual(preview.request.body, { json: { slug: 'installed-consumer', count: 7 } });
       const filtered = await invoke(
         [...args, '--jq', '[.input.slug, (.input.count | tostring)] | join(":")', '--raw-output'],
