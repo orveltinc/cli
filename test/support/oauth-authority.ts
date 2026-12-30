@@ -30,11 +30,11 @@ export async function createOAuthAuthority() {
   const server = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: (request) => handle(request) });
   const origin = `http://127.0.0.1:${server.port}`;
   const resource = `${origin}/v1`;
-  const issuer = `${origin}/biz-auth`;
+  const issuer = `${origin}/auth`;
   const directory = await mkdtemp(join(tmpdir(), 'orvelt-real-oauth-'));
   const auth = betterAuth({
     baseURL: origin,
-    basePath: '/biz-auth',
+    basePath: '/auth',
     secret: randomBytes(32).toString('hex'),
     database: memoryAdapter(
       Object.fromEntries(
@@ -208,11 +208,11 @@ export async function createOAuthAuthority() {
     if (path === '/mcp') throw new Error('The CLI must not contact MCP.');
     if (path === '/.well-known/oauth-protected-resource/v1')
       return Response.json({ resource, authorization_servers: [issuer] });
-    if (path === '/biz-auth/oauth2/token') state.tokenRequests++;
-    if (path === '/biz-auth/oauth2/revoke' && state.failRevocation)
+    if (path === '/auth/oauth2/token') state.tokenRequests++;
+    if (path === '/auth/oauth2/revoke' && state.failRevocation)
       return new Response(null, { status: 500 });
     const response = await auth.handler(request);
-    if (path === '/biz-auth/oauth2/revoke') {
+    if (path === '/auth/oauth2/revoke') {
       const body: unknown = await response
         .clone()
         .json()

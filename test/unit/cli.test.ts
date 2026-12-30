@@ -357,7 +357,8 @@ describe('CLI command contract', () => {
     const h = harness({
       listOperations: async () => [{ ...tool, title: '\x1b[31mRed\x1b[0m\n\x1b]0;hijacked\x07' }],
     });
-    expect(await h.run(['tools', 'list'])).toBe(0);
+    // Agents running this suite turn agent mode, and so JSON, on by default.
+    expect(await h.run(['tools', 'list', '--no-agent-mode'])).toBe(0);
     expect(h.stdout.join('')).not.toContain('\x1b');
     expect(h.stdout.join('')).not.toContain('hijacked');
     expect(terminalText('a\r\nb')).toBe('a  b');

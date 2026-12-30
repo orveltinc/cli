@@ -31,7 +31,6 @@ export class CliOAuthProvider {
     ) {
       throw new AuthError(
         'The OAuth issuer or resource changed. Refusing to send saved credentials; run orvelt auth login explicitly.',
-        'security',
       );
     }
   }
