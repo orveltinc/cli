@@ -665,6 +665,28 @@ describe('OAuth and direct Business API', () => {
     expect(fake.state.api).toHaveLength(0);
   });
 
+  test('a sign-in saved for a retired issuer asks for a new one, which then works', async () => {
+    const fake = protocolServer();
+    await fake.authorize();
+    const store = createCredentialStore();
+    const saved = required(await store.read(fake.resource));
+    const issuer = `${fake.origin}/biz-auth`;
+    await store.write(fake.resource, {
+      ...saved,
+      issuer,
+      client: { ...saved.client, issuer },
+      tokens: { ...saved.tokens, issuer },
+    });
+    expect(await authStatus(fake.options)).toMatchObject({ validity: 'reauthentication_required' });
+    expect(fake.state.api).toHaveLength(0);
+    expect(fake.state.refreshes).toBe(0);
+
+    await fake.authorize();
+    // The retired issuer's client registration is not reused either.
+    expect(fake.state.registrations).toHaveLength(2);
+    expect(await authStatus(fake.options)).toMatchObject({ validity: 'verified' });
+  });
+
   test('rejects insecure advertised token endpoint and resource/token redirects without forwarding secrets', async () => {
     const fake = protocolServer();
     const other = protocolServer();
